@@ -150,7 +150,7 @@ input[type=range]{width:100%;accent-color:var(--acc2);min-height:44px}
 .etop{position:sticky;top:0;z-index:20;background:var(--zone);margin:0 -22px;padding:10px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 12px -10px #0007}
 .etb{padding:6px}
 .erow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
-.erow label.f{flex:1 1 260px}
+.erow label.f{flex:1 1 260px}@media(min-width:701px){.erow #etextw{flex-basis:130px}.erow{column-gap:10px}.erow .pnav{gap:6px}}#erl,#err{font-size:19px;line-height:1}#eundo{white-space:nowrap}
 #etext{min-height:44px;resize:none}
 .pnav{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}#pinfo{white-space:nowrap}
 .zoom{display:inline-flex;align-items:center;gap:4px;margin-inline-start:8px}
@@ -239,8 +239,8 @@ body.editing header,body.editing nav,body.editing #wtitle,body.editing #wdesc,bo
 body.editing main.wrap{grid-template-columns:minmax(0,1fr);max-width:none;padding:6px 10px}
 body.editing section.work{padding:0 10px 10px;gap:8px;border-radius:10px}
 body.editing .etop{margin:0 -10px;padding:8px 10px}
-#estatus{flex:1 1 180px;font-size:13px;color:var(--mute);align-self:center}
-@media(max-width:700px){.etop{padding:6px 22px;gap:6px}.etb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.etb>*,.eprops>*{flex:none}.etb label.f{flex:none;width:72px;font-size:12px}#etextw{font-size:0;gap:0;flex:1 1 100%}.erow{gap:6px}.erow .pnav{flex:1;justify-content:flex-start}}
+#estatus{flex:1 1 90px;font-size:13px;color:var(--mute);align-self:center}
+@media(max-width:700px){.etop{padding:6px 22px;gap:6px}.etb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.etb>*,.eprops>*{flex:none}.etb label.f{flex:none;width:72px;font-size:12px}#etextw{font-size:0;gap:0;flex:1 1 100%}.erow{gap:6px}.erow .pnav{flex:1 1 100%;flex-wrap:wrap;gap:6px;justify-content:flex-start}.erow #etextw{flex:1 1 100%}.erow #estatus{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -298,12 +298,12 @@ body.editing .etop{margin:0 -10px;padding:8px 10px}
      <label class="f">หมุน (องศา)<input type="number" id="erot" value="0" min="-180" max="180" step="5"></label>
      <span class="sep"></span>
     </span>
-    <button class="mb" id="eundo">เลิกทำ</button>
-    <button class="mb" id="edel">ลบที่เลือก</button>
+    <button class="mb" id="ecopy" title="คัดลอกวัตถุที่เลือก (Ctrl+C)">คัดลอก</button><button class="mb" id="epaste" title="วางลงหน้าที่กำลังดู (Ctrl+V)">วาง</button>
+     <button class="mb" id="edel">ลบที่เลือก</button><label id="ekeepw" title="เปิดไฟล์ที่บันทึกในหน้านี้อีกครั้งแล้วย้าย แก้ หรือลบวัตถุเดิมได้ ปิดไว้ถ้าจะส่งให้คนอื่นและไม่อยากให้แก้ต่อ" style="display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap;align-self:center;cursor:pointer"><input type="checkbox" id="ekeep" checked>แก้ต่อได้</label>
    </div>
    <div class="erow">
     <label class="f" id="etextw">ข้อความ (เลือกกล่องข้อความแล้วพิมพ์ที่นี่เพื่อแก้ไข)<textarea id="etext" rows="1" placeholder="พิมพ์ข้อความ">ข้อความใหม่</textarea></label>
-    <div class="pnav"><button class="ib" id="eprev" aria-label="หน้าก่อน" title="หน้าก่อน (PageUp)">↑</button><span id="pinfo">หน้า 1</span><button class="ib" id="enext" aria-label="หน้าถัดไป" title="หน้าถัดไป (PageDown)">↓</button>
+    <div class="pnav"><button class="ib" id="eprev" aria-label="หน้าก่อน" title="หน้าก่อน (PageUp)">↑</button><span id="pinfo">หน้า 1</span><button class="ib" id="enext" aria-label="หน้าถัดไป" title="หน้าถัดไป (PageDown)">↓</button><button class="ib" id="erl" aria-label="หมุนหน้าไปทางซ้าย" title="หมุนหน้านี้ไปทางซ้าย 90°">⟲</button><button class="ib" id="err" aria-label="หมุนหน้าไปทางขวา" title="หมุนหน้านี้ไปทางขวา 90°">⟳</button><button class="mb" id="eundo" title="ย้อนกลับสิ่งที่เพิ่งทำ (Ctrl+Z)">↶ ย้อนกลับ</button>
      <span class="zoom"><button class="ib" id="zout" aria-label="ย่อ">−</button><button class="mb zl" id="zlbl" title="กลับเป็น 100%">100%</button><button class="ib" id="zin" aria-label="ขยาย">+</button><button class="mb" id="zwid" title="ขยายให้เต็มความกว้าง">เต็มกว้าง</button><button class="mb" id="zfit" title="เห็นทั้งหน้า">ทั้งหน้า</button></span></div>
     <span id="estatus" aria-live="polite"></span>
     <button class="btn ghost" id="eprint" title="สั่งพิมพ์เอกสารพร้อมสิ่งที่แก้ไข">🖨 พิมพ์</button>
@@ -452,7 +452,7 @@ const TOOLS=[
 ];
 const EDITORS={edit:['select','etext','text','sign','stamp','draw','line','arrow','rect','ell','hl','uline','strike','note','img'],edittext:['etext','select','text'],sign:['select','sign','stamp','text'],redact:['select','redact'],crop:['crop']};
 const ENOTE={
- edit:'"แก้ข้อความเดิม" คลิกข้อความบนหน้าแล้วพิมพ์แก้ในช่องข้อความ · เส้นและลูกศร ลากจุดปลายเพื่อปรับ · โน้ต: คลิกวางแล้วพิมพ์ในช่องข้อความ · Delete ลบ · Ctrl+Z เลิกทำ',
+ edit:'"แก้ข้อความเดิม" คลิกข้อความบนหน้าแล้วพิมพ์แก้ในช่องข้อความ · เส้นและลูกศร ลากจุดปลายเพื่อปรับ · โน้ต: คลิกวางแล้วพิมพ์ในช่องข้อความ · Delete ลบ · Ctrl+Z ย้อนกลับ',
  edittext:'คลิกบรรทัดที่มีกรอบเหลือง แล้วพิมพ์แก้ในช่อง "ข้อความ" ด้านบน · ลากเพื่อย้ายได้ · ลบที่เลือก = คืนข้อความเดิม',
  sign:'กด "ลายเซ็น" เพื่อสร้าง แล้วลากไปวางตำแหน่งที่ต้องการ มุมขวาล่างใช้ปรับขนาด · ใช้ "ข้อความ" ใส่ชื่อหรือวันที่',
  redact:'ลากคลุมข้อความหรือรูปที่ต้องการปิด ทำได้หลายจุดหลายหน้า',
@@ -575,7 +575,7 @@ function select(id,push){
  $('#dhint').textContent=(tool.hint||(tool.accept===PDF?'ไฟล์ PDF':'ไฟล์รูปภาพ'))+(tool.multi?' เลือกได้หลายไฟล์':' หนึ่งไฟล์');
  const fi=$('#fin');fi.accept=tool.accept;fi.multiple=!!tool.multi;fi.value='';
  $('#opts').innerHTML=OPTS[tool.id]||'';fillFontSelects();
- $('#go').textContent=tool.go||tool.name;$('#ed').hidden=true;$('#sdlg').hidden=true;$('#drop').hidden=false;document.body.classList.remove('editing');E.anns=[];E.undo=[];E.sel=null;E.n=0;
+ $('#go').textContent=tool.go||tool.name;$('#ed').hidden=true;$('#sdlg').hidden=true;$('#drop').hidden=false;document.body.classList.remove('editing');E.anns=[];E.undo=[];E.rot={};E.sel=null;E.n=0;
  renderList();renderOut();msg('เลือกไฟล์เพื่อเริ่ม');
  if(push&&location.hash!=='#'+tool.id)history.replaceState(null,'','#'+tool.id);
 }
@@ -952,7 +952,7 @@ const E={anns:[],undo:[],sel:null,mode:'select',page:0,n:0,W:595,H:842};
 let eid=0,act=null,pinch=null;
 const FONT='"Noto Sans Thai",Inter,sans-serif';
 const sv=$('#esv'),mctx=document.createElement('canvas').getContext('2d');
-const snap=()=>{E.undo.push(JSON.stringify(E.anns));if(E.undo.length>60)E.undo.shift()};
+const snap=()=>{E.undo.push(JSON.stringify({a:E.anns,r:E.rot}));if(E.undo.length>60)E.undo.shift()};
 const selA=()=>E.anns.find(a=>a.id===E.sel);
 const ROT=/^(text|img|rect|ell|hl|redact)$/;
 /* shapes (rectangle, ellipse): stroke colour/width, fill colour/opacity. Old rects and text covers have only a.c = solid fill */
@@ -1063,7 +1063,7 @@ const etextHint=()=>msg(E.lines[E.page].length?`พบข้อความ ${E.
 /* existing text: lines from pdf.js, colours sampled from the rendered page */
 async function editLines(pg){
  E.lines=E.lines||{};if(E.lines[pg])return E.lines[pg];
- const d=await pdfjsDoc(),p=await d.getPage(pg+1),v=p.getViewport({scale:1}),tc=await p.getTextContent(),seg=[],emb=await embFontNames(),fos={};
+ const d=await pdfjsDoc(),p=await d.getPage(pg+1),ro=E.rot[pg]||0,v=turnedView(p,pg,1),tc=await p.getTextContent(),seg=[],emb=await embFontNames(),fos={};
  for(const it of tc.items){
   if(!it.str)continue;const t=pdfjsLib.Util.transform(v.transform,it.transform);
   if(Math.abs(t[1])>.01||Math.abs(t[2])>.01||t[3]>=0)continue;
@@ -1084,7 +1084,8 @@ async function editLines(pg){
  for(const l of out){const r=res[l.fid];l.ff=r.ff;l.fw=l.fo.fw;l.fi=l.fo.fi;l.fname=r.name;l.forig=l.fo.raw;l.alias=r.alias;l.guess=r.guess;l.s=l.fh;
   // a substitute for a small-design Thai font (TH Sarabun, Angsana, Cordia…) is drawn larger: shrink it to the original line's width
   if(r.scale){mctx.font=`${l.fi?'italic ':''}${l.fw} ${l.fh}px ${r.ff}`;const mw=mctx.measureText(l.str.replace(/\s+$/,'')).width,k=(l.x2-l.x)/mw;if(mw>0&&k>.55&&k<1.05)l.s=l.fh*k}}
- return E.lines[pg]=out.map((l,i)=>({i,key:pg+':'+i,str:l.str.replace(/\s+$/,''),fh:l.fh,s:Math.round(l.s*10)/10,b:l.b,ff:l.ff,fw:l.fw,fi:l.fi,fname:l.fname,forig:l.forig,alias:l.alias,guess:l.guess,pdfname:l.fo.pdf,x:l.x,w:l.x2-l.x,y:l.b-l.fh*1.02,h:l.fh*1.32}));
+ if((E.rot[pg]||0)!==ro)return editLines(pg);
+ return E.lines[pg]=out.map((l,i)=>({i,key:pg+':'+(v.rotation/90*1e5+i),str:l.str.replace(/\s+$/,''),fh:l.fh,s:Math.round(l.s*10)/10,b:l.b,ff:l.ff,fw:l.fw,fi:l.fi,fname:l.fname,forig:l.forig,alias:l.alias,guess:l.guess,pdfname:l.fo.pdf,x:l.x,w:l.x2-l.x,y:l.b-l.fh*1.02,h:l.fh*1.32}));
 }
 const FSANS='Arial,Helvetica,"Noto Sans Thai",sans-serif',FSERIF='"Times New Roman",Times,"Noto Serif Thai","Noto Sans Thai",serif',FMONO='"Courier New",Courier,"Noto Sans Thai",monospace';
 // the font named inside the PDF: "ABCDEF+THSarabunNew-Bold" → raw "THSarabunNew", bold
@@ -1194,6 +1195,7 @@ async function editLine(l){
  const pg0=E.page;if(E.busy)return;E.busy=1;try{await E.rp;await document.fonts.load(`${fi?'italic ':''}${fw} ${s}px ${ff}`,l.str)}catch(e){}finally{E.busy=0}
  if(E.page!==pg0||E.anns.some(a=>a.src===l.key))return;
  snap();const {bg,fg}=lineColours(l),g=++eid;
+ const ov=E.anns.find(a=>a.cov&&a.pg===E.page&&Math.abs(a.x-l.x+1.5)<1&&Math.abs(a.y-l.y+.5)<1.5&&!E.anns.some(b=>b.grp===a.grp&&b.t==='text'));if(ov)E.anns=E.anns.filter(a=>a.grp!==ov.grp);
  mctx.font=`${fi?'italic ':''}${fw} ${s}px ${ff}`;mctx.textBaseline='middle';const off=Math.abs(mctx.measureText('Hก').alphabeticBaseline)||s*.32;mctx.textBaseline='alphabetic';
  const m=measure({s,txt:'x',ff,fw,fi});
  E.anns.push({id:++eid,pg:E.page,t:'rect',x:l.x-1.5,y:l.y-.5,w:l.w+3,h:l.h+1,c:bg,grp:g,cov:1});
@@ -1210,18 +1212,23 @@ function applyModes(){
  const ms=EDITORS[tool.id];
  document.querySelectorAll('#etb [data-m]').forEach(b=>b.hidden=!ms.includes(b.dataset.m));
  $('#eprops').hidden=tool.id==='crop'||tool.id==='redact';$('#etextw').hidden=!ms.includes('text')&&!ms.includes('etext');
- $('#eundo').hidden=$('#edel').hidden=tool.id==='crop';$('#enote').textContent=ENOTE[tool.id];
+ $('#eundo').hidden=$('#edel').hidden=$('#ecopy').hidden=$('#epaste').hidden=tool.id==='crop';$('#ekeepw').hidden=$('#erl').hidden=$('#err').hidden=!REOPEN();$('#ekeepw').style.display=REOPEN()?'flex':'none';$('#enote').textContent=ENOTE[tool.id];
  setMode(tool.id==='redact'?'redact':tool.id==='crop'?'crop':tool.id==='edittext'?'etext':'select');
  if(tool.id==='sign')$('#etext').value=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
  else if(tool.id==='edit'||tool.id==='edittext')$('#etext').value='ข้อความใหม่';
 }
 function syncProps(){const a=selA();if(!a)return;$('#erot').value=a.r||0;if(isShape(a)){syncShape(a);return}if(a.t==='note'){$('#etext').value=a.txt||'';return}if(a.c)$('#ecol').value=a.c;if(a.t==='text'){syncFont(a);$('#esize').value=a.s;$('#etext').value=a.txt}else if(a.t==='draw')$('#esize').value=Math.round(a.s*4)}
 async function loadEditor(){
- const g=++gen;E.anns=[];E.undo=[];E.sel=null;E.page=0;E.zoom=null;E.lines={};E.n=0;applyModes();renderList();msg('กำลังเปิดไฟล์…');
- try{const d=await pdfjsDoc();if(g!==gen)return;
+ const g=++gen;E.anns=[];E.undo=[];E.rot={};E.sel=null;E.page=0;E.zoom=null;E.lines={};E.n=0;E.had='';applyModes();renderList();msg('กำลังเปิดไฟล์…');
+ try{const f0=files[0];let re=null;
+   if(REOPEN()){try{re=await reopenEdits(await getBuf())}catch(e){}if(g!==gen)return;if(re?.anns)f0.buf=re.buf}
+   const d=await pdfjsDoc();if(g!==gen)return;
    const sz=await Promise.all(Array.from({length:d.numPages},(_,i)=>d.getPage(i+1).then(p=>{const v=p.getViewport({scale:1});return [v.width,v.height]})));if(g!==gen)return;
-   E.sz=sz;E.n=d.numPages;$('#ed').hidden=false;$('#drop').hidden=true;document.body.classList.add('editing');$('#esave').textContent=tool.go||'บันทึก PDF';msg(`${d.numPages} หน้า เลือกเครื่องมือแล้วคลิกหรือลากบนหน้า`);
-  if(tool.id==='sign')openSign();buildCol();const pr=E.rp=drawPage();$('#ed').scrollIntoView({block:'start'});await pr}
+   E.sz=sz;E.n=d.numPages;$('#ed').hidden=false;$('#drop').hidden=true;document.body.classList.add('editing');$('#esave').textContent=tool.go||'บันทึก PDF';
+   if(re?.anns){E.anns=re.anns;E.had=JSON.stringify(E.anns);for(const a of E.anns)if(a.t==='text')loadFont(ffName(a.ff),(a.fw||500)>=600)?.catch?.(()=>{})}
+   msg(re?.anns?`${d.numPages} หน้า พบวัตถุเดิม ${E.anns.filter(a=>!a.cov).length} ชิ้น คลิกเพื่อย้าย แก้ หรือลบได้${re.old?' (ไฟล์รุ่นก่อน ข้อความจะเป็นรูป)':''}${re.lost?` (อีก ${re.lost} หน้าถูกหมุนหรือครอบตัดไปแล้ว จึงแก้วัตถุเดิมไม่ได้)`:''}`
+    :re?.lost?`${d.numPages} หน้า วัตถุเดิมแก้ต่อไม่ได้ เพราะหน้าถูกหมุน ครอบตัด หรือแก้ด้วยโปรแกรมอื่นหลังบันทึก`:`${d.numPages} หน้า เลือกเครื่องมือแล้วคลิกหรือลากบนหน้า`);
+  if(tool.id==='sign'&&!re?.anns)openSign();buildCol();const pr=E.rp=drawPage();$('#ed').scrollIntoView({block:'start'});await pr}
  catch(e){msg(/password/i.test(e.message)?'ไฟล์นี้ติดรหัสผ่าน ใช้ "ปลดล็อก PDF" ก่อน':'เปิดไฟล์ไม่ได้: '+e.message)}
 }
 /* All pages sit in one column that scrolls down. The live page (canvas + editable svg = #stage) moves into whichever
@@ -1231,7 +1238,7 @@ const still=pg=>{const o=[E.W,E.H,E.sel];[E.W,E.H]=E.sz[pg];E.sel=null;
  try{return E.anns.filter(a=>a.pg===pg||(a.t==='crop'&&$('#callp')?.checked)).map(annSvg).join('')}finally{[E.W,E.H,E.sel]=o}};
 const stills=()=>{if(E.n&&E.slots)for(const s of E.slots)if(s.w&&s.p!==E.page)s.svg.innerHTML=still(s.p)};
 function buildCol(){
- E.page=E.cur=0;E.cv=null;E.hold=0;[E.W,E.H]=E.sz[0];E.mW=Math.max(...E.sz.map(z=>z[0]));E.mH=Math.max(...E.sz.map(z=>z[1]));
+ E.page=E.cur=0;E.cv=null;E.hold=0;E.wk=0;[E.W,E.H]=E.sz[0];E.mW=Math.max(...E.sz.map(z=>z[0]));E.mH=Math.max(...E.sz.map(z=>z[1]));
  E.slots=E.sz.map((z,p)=>{const el=document.createElement('div');el.className='pslot';el.dataset.p=p;
   el.innerHTML=`<canvas width="1" height="1"></canvas><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${z[0]} ${z[1]}"></svg>`;return {el,p,cv:el.firstChild,svg:el.lastChild,w:0}});
  ecv.width=ecv.height=1;E.slots[0].el.append(stageEl);E.slots[0].el.classList.add('on');$('#pcol').replaceChildren(...E.slots.map(s=>s.el));
@@ -1241,10 +1248,43 @@ const pageInfo=()=>{$('#pinfo').textContent=`หน้า ${E.cur+1} / ${E.n}`;$
 const pxW=(pg,max)=>{const [w,h]=E.sz[pg];return Math.max(1,Math.round(w*Math.min(E.k*Math.min(2,devicePixelRatio||1),max/Math.max(w,h))))};
 const blit=(c,from)=>{c.width=from.width;c.height=from.height;c.getContext('2d').drawImage(from,0,0)};
 async function paint(pg,w,keep){ // render a page off screen, w pixels wide
- const d=await pdfjsDoc(),p=await d.getPage(pg+1),v=p.getViewport({scale:w/E.sz[pg][0]}),c=document.createElement('canvas'),x=c.getContext('2d');
+ const d=await pdfjsDoc(),p=await d.getPage(pg+1),v=turnedView(p,pg,w/E.sz[pg][0]),c=document.createElement('canvas'),x=c.getContext('2d');
  c.width=w;c.height=Math.max(1,Math.round(v.height));x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
  const t=p.render({canvasContext:x,viewport:v});if(keep)keep(t);await t.promise;return c;
 }
+/* turning a page: E.rot[pg] is the turn added here (0/90/180/270, clockwise) on top of the page's own; items turn with the page */
+const turnedView=(p,pg,scale)=>p.getViewport({scale,rotation:(p.rotate+(E.rot[pg]||0))%360});
+const turned=()=>Object.values(E.rot).some(v=>v);
+function turnItem(a,W,H,cw){ // W,H = page size before the turn
+ const f=(x,y)=>cw?[H-y,x]:[y,W-x];
+ if(a.t==='line'){[a.x1,a.y1]=f(a.x1,a.y1);[a.x2,a.y2]=f(a.x2,a.y2)}
+ else if(a.t==='draw')a.pts=a.pts.map(q=>f(q[0],q[1]));
+ else{
+  if(a.t==='text'&&a.w==null){const m=measure(a);a.w=m.w;a.h=m.h}
+  const [x,y]=f(a.x+a.w/2,a.y+a.h/2);a.x=x-a.w/2;a.y=y-a.h/2;
+  if(a.t!=='note'){let v=((a.r||0)+(cw?90:-90))%360;if(v>180)v-=360;else if(v<=-180)v+=360;if(v)a.r=v;else delete a.r}
+ }
+ if('W' in a)[a.W,a.H]=[a.H,a.W];
+}
+function turnPages(list,to){ // refresh pages whose turn changes; the items are already in place
+ const cur=E.cur,want=E.wk||E.k;
+ for(const pg of list){
+  const v=to[pg]||0;if(((v-(E.rot[pg]||0))/90)%2)E.sz[pg]=[E.sz[pg][1],E.sz[pg][0]];E.rot[pg]=v;delete E.lines[pg];
+  const s=E.slots[pg];s.w=0;s.svg.setAttribute('viewBox',`0 0 ${E.sz[pg][0]} ${E.sz[pg][1]}`);
+  if(pg===E.page){[E.W,E.H]=E.sz[pg];E.cv=null;ecv.width=ecv.height=1;sv.setAttribute('viewBox',`0 0 ${E.W} ${E.H}`)}
+ }
+ E.mW=Math.max(...E.sz.map(z=>z[0]));E.mH=Math.max(...E.sz.map(z=>z[1]));
+ // same scale as before, unless the turned page would then stick out sideways
+ layout();const k=Math.min(want,Math.max((vw.clientWidth-40)/E.sz[cur][0],E.fitW/E.mW));E.zoom=k*E.mW/E.fitW;E.wk=k<want?want:0;layout();
+ drawAnns();goPage(cur);E.rp=drawPage();
+}
+function turnPage(cw){
+ if(!E.n||act||!REOPEN())return;const pg=E.cur;activate(pg);snap();E.sel=null;const [W,H]=E.sz[pg];
+ for(const a of E.anns)if(a.pg===pg)turnItem(a,W,H,cw);
+ turnPages([pg],{...E.rot,[pg]:((E.rot[pg]||0)+(cw?90:270))%360});
+ msg(`หมุนหน้า ${pg+1} แล้ว กด "ย้อนกลับ" ถ้าต้องการยกเลิก`);
+}
+$('#erl').onclick=()=>turnPage(false);$('#err').onclick=()=>turnPage(true);
 // make pg the live page
 function activate(pg){
  if(pg===E.page||!E.slots?.[pg])return;
@@ -1272,8 +1312,8 @@ async function fillPages(){
   if(far>h*3){if(s.w){s.cv.width=s.cv.height=1;s.svg.innerHTML='';s.w=0}}
   else if(far<h&&s.p!==E.page&&s.w!==pxW(s.p,3000))todo.push([far,s])}
  todo.sort((x,y)=>x[0]-y[0]);
- for(const [,s] of todo){if(my!==E.fp||g!==gen)return;const w=pxW(s.p,3000);
-  try{const c=await paint(s.p,w);if(g!==gen)return;if(s.p===E.page)continue;blit(s.cv,c);s.w=w;s.svg.innerHTML=still(s.p)}catch(e){}}
+ for(const [,s] of todo){if(my!==E.fp||g!==gen)return;const w=pxW(s.p,3000),ro=E.rot[s.p];
+  try{const c=await paint(s.p,w);if(g!==gen)return;if(s.p===E.page||ro!==E.rot[s.p])continue;blit(s.cv,c);s.w=w;s.svg.innerHTML=still(s.p)}catch(e){}}
 }
 const slotAt=y=>{let r=E.slots[0];for(const s of E.slots){if(s.el.offsetTop-GAP/2>y)break;r=s}return r}; // y in scroll coordinates
 const inView=p=>{const e=E.slots[p].el;return e.offsetTop<vw.scrollTop+vw.clientHeight&&e.offsetTop+e.offsetHeight>vw.scrollTop};
@@ -1300,7 +1340,7 @@ function layout(){
  $('#zlbl').textContent=Math.round(E.k*75)+'%';
 }
 function setZoom(z,cx,cy){
- if(!E.n)return;z=Math.max(.25,Math.min(8,z));
+ if(!E.n)return;E.wk=0;z=Math.max(.25,Math.min(8,z));
  const vr=vw.getBoundingClientRect();
  if(cx==null){cx=vr.left+vr.width/2;cy=vr.top+vr.height/2}
  const st=slotAt(vw.scrollTop+cy-vr.top).el,sr=st.getBoundingClientRect(),fx=(cx-sr.left)/sr.width,fy=(cy-sr.top)/sr.height;
@@ -1337,18 +1377,22 @@ function addImg(url,w,h,y){
  const vr=vw.getBoundingClientRect(),r=stageEl.getBoundingClientRect(),t=Math.max(0,(vr.top-r.top)/r.height*E.H),b=Math.min(E.H,(vr.bottom-r.top)/r.height*E.H),mid=(t+b-h)/2;
  y=y==null||b-t<h+12?mid:Math.max(t+6,Math.min(b-h-6,y));
  const a={id:++eid,pg:E.page,t:'img',x:(E.W-w)/2,y,w,h,url};E.anns.push(a);E.sel=a.id;setMode('select');drawAnns()}
-$('#eimg').onchange=async e=>{
- const f=e.target.files[0];e.target.value='';if(!f||!E.n)return;
+$('#eimg').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)placeImage(f)};
+async function placeImage(f){
+ if(!E.n)return;
  let bm;try{bm=await createImageBitmap(f)}catch(er){return msg('เปิดรูปไม่ได้')}
  const k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
  const w=E.W*.4;addImg(c.toDataURL('image/png'),w,w*c.height/c.width);
-};
+}
 const pt=e=>{const r=sv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*E.W,y:(e.clientY-r.top)/r.height*E.H}};
 sv.addEventListener('pointerdown',e=>{
  e.preventDefault();const p=pt(e),c=$('#ecol').value,sz=+$('#esize').value||16;let m=E.mode;
  if(m==='etext'){
   const tb=e.target.closest('[data-l]');
   if(tb)return editLine(E.lines[E.page][+tb.dataset.l]);
+  // a line edited in an older file: its new text is only a picture, so start again from the original line under it
+  const oi=E.anns.find(q=>q.id==e.target.closest('[data-id]')?.dataset.id),oc=oi?.grp!=null&&oi.t!=='text'&&E.anns.find(q=>q.cov&&q.grp===oi.grp),ol=oc&&!E.anns.some(q=>q.grp===oi.grp&&q.t==='text')&&E.lines?.[E.page]?.find(l=>Math.abs(oc.x-l.x+1.5)<1&&Math.abs(oc.y-l.y+.5)<1.5);
+  if(ol)return editLine(ol).then(()=>msg('ไฟล์รุ่นก่อนเก็บข้อความที่แก้ไว้เป็นรูป จึงเริ่มจากข้อความเดิมของไฟล์ให้พิมพ์แก้ใหม่ (กด "ย้อนกลับ" ถ้าต้องการยกเลิก)'));
   if(!e.target.closest('[data-id]')){E.sel=null;drawAnns();msg(E.lines?.[E.page]?.length?'คลิกบนข้อความที่มีกรอบเหลือง':'หน้านี้ไม่มีข้อความที่แก้ได้ (อาจเป็นภาพสแกน ลองใช้ OCR ก่อน)');return}
   m='select';
  }
@@ -1364,7 +1408,7 @@ sv.addEventListener('pointerdown',e=>{
  if(m==='select'){
   const g=e.target.closest('[data-id]');
   if(!g){E.sel=null;drawAnns();act={k:'pan',x:e.clientX,y:e.clientY,l:vw.scrollLeft,t:vw.scrollTop};sv.setPointerCapture(e.pointerId);vw.classList.add('pan');return}
-  const a=E.anns.find(q=>q.id==g.dataset.id);E.sel=a.id;snap();
+  const a=E.anns.find(q=>q.id==g.dataset.id);if(a.t==='text'||a.t==='note'){const ta=$('#etext');if(document.activeElement===ta)ta.setSelectionRange(ta.value.length,ta.value.length)}else if(document.activeElement!==document.body)document.activeElement?.blur?.();E.sel=a.id;snap();
   const eh=e.target.closest('[data-e]');
   act={k:eh?'end':e.target.closest('[data-r]')?'rotate':e.target.closest('[data-h]')?'resize':'move',e:eh?.dataset.e,a,p,o:JSON.parse(JSON.stringify(a))};
   sv.setPointerCapture(e.pointerId);drawAnns();syncProps();return;
@@ -1404,9 +1448,47 @@ const endAct=()=>{if(!act)return;if(act.k==='pan'){act=null;vw.classList.remove(
  if(a.t==='crop')stills();act=null;drawAnns();};
 sv.addEventListener('pointerup',endAct);sv.addEventListener('pointercancel',endAct);
 const delSel=()=>{const s=selA();if(!s)return;snap();E.anns=E.anns.filter(a=>a.id!==s.id&&!(s.grp&&a.grp===s.grp));E.sel=null;drawAnns();if(s.grp)msg('คืนข้อความเดิมแล้ว')};
-const undo=()=>{if(!E.undo.length)return msg('ไม่มีอะไรให้เลิกทำ');E.anns=JSON.parse(E.undo.pop());E.sel=null;drawAnns();stills()};
+const undo=()=>{if(!E.undo.length)return msg('ไม่มีอะไรให้ย้อนกลับแล้ว');const u=JSON.parse(E.undo.pop());E.anns=u.a;E.sel=null;const ch=E.sz.map((_,i)=>i).filter(i=>(E.rot[i]||0)!==(u.r[i]||0));if(ch.length)turnPages(ch,u.r);drawAnns();stills()};
+/* copy & paste of placed items; E.clip lives as long as this page is open, so it also works from one file to the next */
+const CLIPM='PDF-POP-ITEM';
+function copySel(){
+ const a=selA();if(!a||a.t==='crop'){msg('คลิกเลือกวัตถุก่อน แล้วค่อยคัดลอก');return false}
+ const c=JSON.parse(JSON.stringify(a));for(const k of['id','grp','src','cov'])delete c[k];
+ E.clip={a:c,pg:a.pg,file:gen,n:0};msg('คัดลอกแล้ว เลื่อนไปหน้าที่ต้องการ แล้วกด "วาง" หรือ Ctrl+V');return true;
+}
+function shiftA(a,dx,dy){if(a.t==='draw')a.pts=a.pts.map(([x,y])=>[x+dx,y+dy]);else if(a.t==='line'){a.x1+=dx;a.x2+=dx;a.y1+=dy;a.y2+=dy}else{a.x+=dx;a.y+=dy}}
+function pasteClip(){
+ if(!E.n||tool.id==='crop')return;const c=E.clip;if(!c)return msg('ยังไม่ได้คัดลอกอะไร คลิกเลือกวัตถุแล้วกด "คัดลอก" ก่อน');
+ if(E.cur!==E.page)activate(E.cur);
+ const a=JSON.parse(JSON.stringify(c.a));a.id=++eid;a.pg=E.page;if('W' in a){a.W=E.W;a.H=E.H}
+ // same page: step each copy down and right; another page: same spot as the original
+ const same=c.pg===E.page&&c.file===gen;if(same)c.n++;else{c.pg=E.page;c.file=gen;c.n=0}
+ shiftA(a,c.n*14,c.n*14);
+ const b=bbox(a),vr=vw.getBoundingClientRect(),r=stageEl.getBoundingClientRect(),px=E.H/r.height,
+  top=Math.max(0,(vr.top-r.top)*px),bot=Math.min(E.H,(vr.bottom-r.top)*px),lf=Math.max(0,(vr.left-r.left)*px),rt=Math.min(E.W,(vr.right-r.left)*px);
+ let x=b.x,y=b.y;
+ // out of sight: put it in the middle of what is on screen
+ if(y+b.h<top+8||y>bot-8)y=(top+bot-b.h)/2;if(x+b.w<lf+8||x>rt-8)x=(lf+rt-b.w)/2;
+ x=b.w>E.W?x:Math.max(0,Math.min(E.W-b.w,x));y=b.h>E.H?y:Math.max(0,Math.min(E.H-b.h,y));
+ shiftA(a,x-b.x,y-b.y);
+ snap();E.anns.push(a);E.sel=a.id;setMode('select');syncProps();msg('วางแล้ว ลากไปตำแหน่งที่ต้องการได้เลย');
+}
+// go through the real clipboard so an older picture there cannot win on Ctrl+V
+$('#ecopy').onclick=()=>{if(!copySel())return;const on=e=>{e.preventDefault();e.stopImmediatePropagation();e.clipboardData?.setData('text/plain',CLIPM)};
+ document.addEventListener('copy',on,true);try{document.execCommand('copy')}catch(e){}document.removeEventListener('copy',on,true)};$('#epaste').onclick=pasteClip;
+const clipOn=()=>isEditor()&&E.n&&!$('#ed').hidden&&$('#sdlg').hidden&&$('#stdlg').hidden&&$('#pv').hidden;
+// in a text field the shortcuts belong to the text, except in the item's own text box with nothing marked
+const typingIn=()=>{const x=document.activeElement;return /INPUT|TEXTAREA|SELECT/.test(x?.tagName)&&!(x.id==='etext'&&x.selectionStart===x.selectionEnd)};
+for(const ev of['copy','cut'])document.addEventListener(ev,e=>{
+ if(!clipOn()||typingIn()||!selA()||!copySel())return;e.preventDefault();e.clipboardData?.setData('text/plain',CLIPM);if(ev==='cut'){delSel();msg('ตัดแล้ว กด "วาง" หรือ Ctrl+V เพื่อวาง')}});
+document.addEventListener('paste',async e=>{
+ if(!clipOn())return;const d=e.clipboardData,own=d?.getData('text/plain')===CLIPM;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!own)return;
+ // a picture copied from another program is newer than our own copy, so it wins
+ const f=own||tool.id==='redact'?null:[...(d?.files||[])].find(f=>f.type.startsWith('image/'));
+ e.preventDefault();if(f)return placeImage(f);if(own||E.clip)pasteClip()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='d'&&clipOn()&&!typingIn()&&selA()){e.preventDefault();if(copySel())pasteClip()}});
 $('#edel').onclick=delSel;$('#eundo').onclick=undo;
-$('#eback').onclick=()=>{if(E.anns.length&&!outputs.length){$('#estatus').textContent='มีงานที่ยังไม่บันทึก กดอีกครั้งเพื่อออกโดยไม่บันทึก';if(!E.leave){E.leave=1;setTimeout(()=>E.leave=0,4000);return}}E.leave=0;select(tool.id);scrollTo(0,0)};
+$('#eback').onclick=()=>{if((E.had?E.undo.length:E.anns.length||turned())&&!outputs.length){$('#estatus').textContent='มีงานที่ยังไม่บันทึก กดอีกครั้งเพื่อออกโดยไม่บันทึก';if(!E.leave){E.leave=1;setTimeout(()=>E.leave=0,4000);return}}E.leave=0;select(tool.id);scrollTo(0,0)};
 $('#esave').onclick=()=>{if(!$('#go').disabled)$('#go').click()};
 addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#sdlg').hidden){$('#sdlg').hidden=true;camStop();return}
@@ -1595,7 +1677,7 @@ $('#scancel').onclick=()=>{sd.hidden=true;camStop()};
    and other viewers may redraw them differently. Before drawing edits, bake their appearance into the page
    exactly as PDF.js shows it in the editor, then remove them. Form fields, links and sticky notes are kept. */
 const FLAT=/^(FreeText|Square|Circle|Line|Polygon|PolyLine|Ink|Stamp|Highlight|Underline|StrikeOut|Squiggly|Caret|Redact)$/;
-function flattenAnnots(d,p){
+function flattenAnnots(d,p,gone=[]){
  const L=PDFLib,N=n=>L.PDFName.of(n),annots=p.node.lookup(N('Annots'));
  if(!(annots instanceof L.PDFArray))return 0;
  const keep=[];let n=0;
@@ -1622,10 +1704,189 @@ function flattenAnnots(d,p){
    }
    if(!done&&st==='Popup'){const par=a.get(N('Parent'));if(par&&!keep.includes(par)&&FLAT.test(d.context.lookup(par)?.lookup(N('Subtype'))?.decodeText?.()??''))done=true}
   }catch(e){done=false}
-  if(!done)keep.push(ref);
+  if(!done)keep.push(ref);else gone.push(ref);
  }
  if(n){if(keep.length)p.node.set(N('Annots'),d.context.obj(keep));else p.node.delete(N('Annots'))}
  return n;
+}
+
+/* Edit again later: every edited page carries its own list of items (in the page's /PieceInfo, the place the PDF format
+   reserves for this) plus which content stream, resources and notes were added by us. Opening the file again takes exactly those
+   off the page and hands the items back to the editor. Kept per page, so it survives merging and reordering. */
+const REOPEN=()=>['edit','sign','edittext'].includes(tool.id);
+const PN=k=>PDFLib.PDFName.of(k),PKEY='PdfPop';
+const annRefs=p=>{const a=p.node.lookup(PN('Annots'));return a instanceof PDFLib.PDFArray?a.asArray():[]};
+const setAnnots=(d,p,l)=>{if(l.length)p.node.set(PN('Annots'),d.context.obj(l));else p.node.delete(PN('Annots'))};
+const resKeys=p=>{const R=p.node.Resources(),o={};for(const k of['XObject','ExtGState']){const x=R?.lookup(PN(k));o[k]=x instanceof PDFLib.PDFDict?x.keys():[]}return o};
+const pageBox=p=>{const b=p.getCropBox();return [b.x,b.y,b.width,b.height,((p.getRotation().angle%360)+360)%360].map(v=>Math.round(v*100)/100).join(' ')};
+function dropPiece(p){const pi=p.node.lookup(PN('PieceInfo'));if(!(pi instanceof PDFLib.PDFDict)||!pi.has(PN(PKEY)))return;pi.delete(PN(PKEY));if(!pi.keys().length)p.node.delete(PN('PieceInfo'))}
+function keepEdits(d,p,list,was,gone,imgs){
+ const L=PDFLib,c=d.context,now=resKeys(p),urls=[],pics=[];
+ const items=list.map(a=>{const o={...a};if(o.t==='img'){let i=urls.indexOf(o.url);if(i<0){i=urls.push(o.url)-1;
+   if(!imgs.has(o.url))imgs.set(o.url,c.register(c.stream(Uint8Array.from(atob(o.url.split(',')[1]),x=>x.charCodeAt(0)))));pics.push(imgs.get(o.url))}o.url=i}return o});
+ const added=k=>now[k].filter(n=>!was[k].includes(n));
+ const priv=c.obj({V:1,Box:L.PDFHexString.fromText(pageBox(p)),Items:c.register(c.flateStream(new TextEncoder().encode(JSON.stringify(items)))),
+  Pics:pics,X:added('XObject'),G:added('ExtGState'),Gone:gone,Notes:annRefs(p).filter(q=>!was.annots.includes(q))});
+ if(p.contentStreamRef)priv.set(PN('S'),p.contentStreamRef);
+ let pi=p.node.lookup(PN('PieceInfo'));if(!(pi instanceof L.PDFDict)){pi=c.obj({});p.node.set(PN('PieceInfo'),pi)}
+ pi.set(PN(PKEY),c.obj({LastModified:L.PDFString.fromDate(new Date()),Private:priv}));
+}
+// a file can come from anybody, and items end up in the page's markup: only let through known kinds with plain numbers, colours and text
+const A_NUM=['x','y','w','h','r','s','x1','y1','x2','y2','sw','fo','fw','fi','ar','cov','grp','W','H','ul','_w'],A_COL=['c','sc','fc'];
+function cleanItem(a,pics){
+ if(!a||!['hl','rect','ell','line','note','draw','img','text'].includes(a.t))return null;
+ const o={t:a.t},num=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<1e6;
+ for(const k of A_NUM)if(num(a[k])||typeof a[k]==='boolean')o[k]=a[k];
+ for(const k of A_COL)if(/^#[0-9a-f]{3,8}$/i.test(a[k]))o[k]=a[k];
+ if(['l','c','r','j'].includes(a.al))o.al=a.al;
+ if(typeof a.txt==='string')o.txt=a.txt.slice(0,20000);
+ if(typeof a.ff==='string')o.ff=a.ff.replace(/[<>&'`\\;{}]/g,'').slice(0,300);
+ if(typeof a.src==='string'&&/^\d+:\d+$/.test(a.src))o.src=a.src;
+ if(a.t==='draw'){if(!Array.isArray(a.pts)||!a.pts.every(q=>Array.isArray(q)&&num(q[0])&&num(q[1])))return null;o.pts=a.pts.map(q=>[q[0],q[1]])}
+ if(a.t==='img'){if(!pics[a.url])return null;o.url=pics[a.url]}
+ if(a.t==='text'&&(o.txt==null||!o.s))return null;if(a.t==='note'&&o.txt==null)o.txt='';
+ return (a.t==='line'?['x1','y1','x2','y2']:a.t==='draw'?['s']:a.t==='text'?['x','y']:['x','y','w','h']).every(k=>num(o[k]))?o:null;
+}
+function dropUnused(d){ // what the removed edits left behind, so a file does not grow each time it is saved
+ const L=PDFLib,c=d.context,seen=new Set(),st=Object.values(c.trailerInfo).filter(Boolean);
+ while(st.length){let o=st.pop();if(o instanceof L.PDFRef){if(seen.has(o))continue;seen.add(o);o=c.lookup(o)}
+  if(o instanceof L.PDFStream)o=o.dict;if(o instanceof L.PDFArray)for(const v of o.asArray())st.push(v);else if(o instanceof L.PDFDict)for(const v of o.values())st.push(v)}
+ for(const [q] of c.enumerateIndirectObjects())if(!seen.has(q))c.delete(q);
+}
+/* Files saved before items were stored: what this app drew still sits in its own content streams after the page's original
+   content (which ends with a stream holding just "Q"), one q…Q group per item, one operator per line. Read those groups back
+   into items. Anything not recognised with certainty stays on the page untouched. Text was saved as a picture, so it comes back as one. */
+const FLATKEY='PdfPopFlat'; // set on pages saved with "แก้ต่อได้" off: never take these apart
+const isFlat=p=>{const pi=p.node.lookup(PN('PieceInfo'));return pi instanceof PDFLib.PDFDict&&pi.has(PN(FLATKEY))};
+function markFlat(d,p){let pi=p.node.lookup(PN('PieceInfo'));if(!(pi instanceof PDFLib.PDFDict)){pi=d.context.obj({});p.node.set(PN('PieceInfo'),pi)}
+ pi.set(PN(FLATKEY),d.context.obj({LastModified:PDFLib.PDFString.fromDate(new Date()),Private:true}))}
+const mul=(m,n)=>[m[0]*n[0]+m[1]*n[2],m[0]*n[1]+m[1]*n[3],m[2]*n[0]+m[3]*n[2],m[2]*n[1]+m[3]*n[3],m[4]*n[0]+m[5]*n[2]+n[4],m[4]*n[1]+m[5]*n[3]+n[5]];
+function oldGroup(lines,V){ // run one group; null when it holds anything we do not draw ourselves
+ let m=[1,0,0,1,0,0],o={path:[],lw:1},k=0;const at=(x,y)=>V(m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]);
+ for(const ln of lines){
+  const a=ln.trim().split(/\s+/),op=a.pop(),n=a.map(Number);if(!op)continue;if(o.op)return null;
+  if('cm m l c rg RG w'.split(' ').includes(op)&&!n.every(Number.isFinite))return null;
+  if(op==='cm')m=mul(n,m);else if(op==='gs')o.gs=a[0].slice(1);else if(op==='rg')o.fill=hex(...n.map(v=>v*255));else if(op==='RG')o.line=hex(...n.map(v=>v*255));
+  else if(op==='w')o.lw=n[0];else if(op==='J')o.cap=n[0];else if(op==='j')continue;else if(op==='d'){if(a.join('')!=='[]0')return null}
+  else if(op==='m'){if(o.path.some(q=>q.k!=='m'))return null;o.path=[{k:'m',p:at(...n)}]}
+  else if(op==='l'||op==='c')o.path.push({k:op,p:at(...n.slice(-2))});
+  else if(op==='h')o.closed=1;else if(op==='S'||op==='f'||op==='B')o.op=op;
+  else if(op==='Do'){o.op=op;o.name=a[0].slice(1);o.box=[at(0,1),at(1,1),at(0,0)]}
+  else return null;
+  if(++k>5000)return null;
+ }
+ return o.op?o:null;
+}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+// box from its top-left, top-right and bottom-left corners as seen on screen
+function boxOf(tl,tr,bl){
+ const w=dist(tl,tr),h=dist(tl,bl),ux=(tr[0]-tl[0])/w,uy=(tr[1]-tl[1])/w,vx=(bl[0]-tl[0])/h,vy=(bl[1]-tl[1])/h;
+ if(!(w>.05&&h>.05)||Math.abs(ux*vx+uy*vy)>.01||ux*vy-uy*vx<.9)return null; // skewed or mirrored
+ const cx=(tr[0]+bl[0])/2,cy=(tr[1]+bl[1])/2,r=Math.round(Math.atan2(uy,ux)*18000/Math.PI)/100,o={x:cx-w/2,y:cy-h/2,w,h};if(r)o.r=r;return o;
+}
+async function oldImage(d,p,name,memo){
+ const L=PDFLib,X=p.node.Resources()?.lookup(PN('XObject')),ref=X?.get?.(PN(name));if(!ref)return null;if(memo.has(ref))return memo.get(ref);
+ let url=null;
+ try{
+  const read=x=>{const g=k=>x.dict.lookup(PN(k)),w=g('Width').asNumber(),h=g('Height').asNumber(),cs=String(g('ColorSpace')),n=cs==='/DeviceRGB'?3:cs==='/DeviceGray'?1:0,f=g('Filter');
+   if(!n||g('BitsPerComponent').asNumber()!==8||w*h>4e7||(f&&String(f)!=='/FlateDecode'))return null;const b=L.decodePDFRawStream(x).decode();return b.length>=w*h*n?{w,h,n,b}:null};
+  const x=d.context.lookup(ref);
+  if(x instanceof L.PDFStream&&String(x.dict.lookup(PN('Subtype')))==='/Image'){
+   const im=read(x),ms=x.dict.lookup(PN('SMask')),k=ms?read(ms):null;
+   if(im&&(!ms||(k&&k.n===1&&k.w===im.w&&k.h===im.h))){
+    const c=document.createElement('canvas');c.width=im.w;c.height=im.h;const g=c.getContext('2d'),q=g.createImageData(im.w,im.h),D=q.data;
+    for(let i=0,j=0,e=im.w*im.h;i<e;i++,j+=im.n){D[i*4]=im.b[j];D[i*4+1]=im.b[im.n===3?j+1:j];D[i*4+2]=im.b[im.n===3?j+2:j];D[i*4+3]=k?k.b[i]:255}
+    g.putImageData(q,0,0);url=c.toDataURL('image/png')}}
+ }catch(e){}
+ memo.set(ref,url);return url;
+}
+async function oldItems(d,p,memo){
+ const L=PDFLib,N=p.node.lookup(PN('Contents')),out=[];
+ const cb=p.getCropBox(),rot=((p.getRotation().angle%360)+360)%360,x0=cb.x,y0=cb.y,x1=x0+cb.width,y1=y0+cb.height;
+ const V=(x,y)=>rot===90?[y-y0,x-x0]:rot===180?[x1-x,y-y0]:rot===270?[y1-y,x1-x]:[x-x0,y1-y];
+ const ext=n=>{const g=p.node.Resources()?.lookup(PN('ExtGState'))?.lookup?.(PN(n)),v=k=>g?.lookup?.(PN(k))?.asNumber?.()??1;return {ca:v('ca'),CA:v('CA')}};
+ if(N instanceof L.PDFArray){
+  const refs=N.asArray(),txt=refs.map(q=>{try{const x=d.context.lookup(q);if(x.getContentsSize&&x.getContentsSize()>4e6)return null;return new TextDecoder('latin1').decode(L.decodePDFRawStream(x).decode())}catch(e){return null}});
+  const q0=txt.findIndex(v=>v!=null&&v.trim()==='Q'),next=[],used=[];let hit=0;
+  if(q0>0)for(let i=0;i<refs.length;i++){
+   const tx=txt[i];if(i<=q0||tx==null||/^[\sqQ]*$/.test(tx)||/[()]/.test(tx)){next.push(refs[i]);continue}
+   // split into top-level q…Q groups
+   const groups=[];let cur=null,ok=true;
+   for(const ln of tx.split('\n')){const v=ln.trim();if(!v)continue;if(v==='q'){if(cur){ok=false;break}cur=[]}else if(v==='Q'){if(!cur){ok=false;break}groups.push(cur);cur=null}else if(cur)cur.push(ln);else{ok=false;break}}
+   if(!ok||cur){next.push(refs[i]);continue}
+   const left=[];
+   for(let j=0;j<groups.length;j++){
+    const g=oldGroup(groups[j],V);let a=null;
+    if(g){
+     const o=g.gs?ext(g.gs):{ca:1,CA:1},P=g.path.map(q=>q.p),kinds=g.path.map(q=>q.k).join('');
+     if(g.op==='Do'){const b=o.ca===1&&boxOf(...g.box),u=b&&await oldImage(d,p,g.name,memo);if(u){a={t:'img',...b,url:u};used.push(g.name)}}
+     else if((kinds==='mlll'&&g.closed)||kinds==='mcccc'){
+      const el=kinds==='mcccc',c=el&&[(P[0][0]+P[2][0])/2,(P[0][1]+P[2][1])/2];
+      // ellipse: left, bottom, right, top points → corners of its box
+      const co=(e,f)=>[e[0]+f[0]-c[0],e[1]+f[1]-c[1]],T=el&&(dist(P[1],P[3])>0)?((P[2][0]-P[0][0])*(P[3][1]-P[1][1])-(P[2][1]-P[0][1])*(P[3][0]-P[1][0])<0?P[3]:P[1]):null,B=T===P[3]?P[1]:P[3];
+      const b=el?boxOf(co(P[0],T),co(P[2],T),co(P[0],B)):boxOf(P[1],P[2],P[0]),fl=g.op!=='S',st=g.op!=='f';
+      if(b&&(!fl||g.fill)&&(!st||(g.line&&o.CA===1))){
+       if(!el&&!st&&Math.abs(o.ca-.35)<.001)a={t:'hl',...b,c:g.fill};
+       else a={t:el?'ell':'rect',...b,sc:st?g.line:g.fill,sw:st?g.lw:0,fc:fl?g.fill:'#ffcc00',fo:fl?Math.round(o.ca*100):0}}
+     }
+     else if(g.op==='S'&&!g.closed&&g.line&&!g.gs&&/^ml+$/.test(kinds)){
+      if(P.length===2&&dist(...P)>1){
+       a={t:'line',x1:P[0][0],y1:P[0][1],x2:P[1][0],y2:P[1][1],sc:g.line,sw:g.lw,ar:0};
+       const h=groups[j+1]&&oldGroup(groups[j+1],V); // arrow = this line plus a filled triangle at its end
+       if(h&&h.op==='f'&&h.closed&&h.fill===g.line&&h.path.map(q=>q.k).join('')==='mll'){const T=h.path[0].p,e={...a,x2:T[0],y2:T[1],ar:1};if(dist(arrowGeo(e).end,P[1])<1){a=e;j++}}
+      }else a={t:'draw',pts:P,c:g.line,s:g.lw};
+     }
+    }
+    if(!a){left.push(groups[j]);continue}
+    // text that replaced an original line: a filled box right under a text picture
+    const b=out.at(-1);if(a.t==='img'&&b?.t==='rect'&&!b.sw&&b.fo===100&&!b.r&&!a.r&&b.st===i&&a.y<b.y&&a.y+a.h>b.y+b.h&&Math.abs(b.x-a.x-(.35*a.h/2.1-1.5))<.6){
+     const gr=++eid;out[out.length-1]={t:'rect',x:b.x,y:b.y,w:b.w,h:b.h,c:b.fc,cov:1,grp:gr};a.grp=gr}
+    a.st=i;out.push(a);hit++;
+   }
+   if(left.length===groups.length)next.push(refs[i]);
+   else if(left.length)next.push(d.context.register(d.context.flateStream(left.map(g=>'q\n'+g.join('\n')+'\nQ\n').join(''))));
+  }
+  if(hit){p.node.set(PN('Contents'),d.context.obj(next));const X=p.node.Resources()?.lookup(PN('XObject'));for(const n of used)X?.delete(PN(n))}
+ }
+ // our own sticky notes
+ const ann=annRefs(p),stay=[];
+ for(const q of ann){let a=null;try{const x=d.context.lookup(q),tx=k=>x.lookup(PN(k))?.decodeText?.();
+   if(String(x.get(PN('Subtype')))==='/Text'&&tx('T')==='PDF ของ POP'&&tx('Contents')){const b=x.lookup(PN('Rect')).asArray().map(v=>v.asNumber()),u=V(b[0],b[1]),v=V(b[2],b[3]),c=x.lookup(PN('C'))?.asArray?.().map(z=>z.asNumber()*255);
+    a={t:'note',x:Math.min(u[0],v[0]),y:Math.min(u[1],v[1]),w:Math.abs(b[2]-b[0]),h:Math.abs(b[2]-b[0]),txt:tx('Contents')};if(c?.length===3&&hex(...c)!==NOTE_C)a.c=hex(...c)}}catch(e){}
+  if(a)out.push(a);else stay.push(q)}
+ if(stay.length<ann.length)setAnnots(d,p,stay);
+ for(const a of out)delete a.st;
+ return out;
+}
+const pngUrl=async b=>b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71?new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(new Blob([b],{type:'image/png'}))}):null;
+async function reopenEdits(buf){
+ const L=PDFLib,d=await PDFDocument.load(buf.slice(0),{ignoreEncryption:true,updateMetadata:false});if(d.isEncrypted)return null;
+ const out=[],ps=d.getPages(),memo=new Map(),om=new Map();let back=0,lost=0,old=0;
+ for(let i=0;i<ps.length;i++){
+  const p=ps[i],pi=p.node.lookup(PN('PieceInfo')),me=pi instanceof L.PDFDict?pi.lookup(PN(PKEY)):null,v=me instanceof L.PDFDict?me.lookup(PN('Private')):null;
+  const mine=[];let miss=0;
+  if(v instanceof L.PDFDict)try{
+   const arr=k=>{const a=v.lookup(PN(k));return a instanceof L.PDFArray?a.asArray():[]};
+   const S=v.get(PN('S')),C=p.node.lookup(PN('Contents')),at=S&&C instanceof L.PDFArray?C.asArray().indexOf(S):-1;
+   // page turned, cropped or rewritten since: the items no longer fit, so leave them as part of the page
+   if(v.lookup(PN('Box'))?.decodeText?.()!==pageBox(p)||(S&&at<0))throw 0
+   const pics=[];for(const q of arr('Pics')){if(!memo.has(q)){const x=d.context.lookup(q);memo.set(q,await pngUrl(x.contents||x.getContents()))}pics.push(memo.get(q))}
+   const list=JSON.parse(new TextDecoder().decode(L.decodePDFRawStream(v.lookup(PN('Items'))).decode())),ok=list.map(a=>cleanItem(a,pics));
+   if(!ok.length||ok.includes(null))throw 0
+   if(S)C.remove(at);
+   const R=p.node.Resources();for(const [k,f] of[['X','XObject'],['G','ExtGState']]){const x=R?.lookup(PN(f));if(x instanceof L.PDFDict)for(const n of arr(k))x.delete(n)}
+   const notes=arr('Notes');setAnnots(d,p,[...arr('Gone'),...annRefs(p).filter(q=>!notes.includes(q))]);
+   dropPiece(p);
+   const g={};for(const a of ok){a.id=++eid;a.pg=i;if(a.grp!=null)a.grp=g[a.grp]??=++eid;if(a.src)a.src=i+':'+a.src.split(':')[1];mine.push(a)}
+  }catch(e){miss=1}
+  let was=[];if(!isFlat(p))try{was=await oldItems(d,p,om)}catch(e){}
+  for(const a of was){a.id=++eid;a.pg=i;out.push(a);if(!a.cov)old++}
+  if(miss){if(was.length)dropPiece(p);else lost++}
+  out.push(...mine);if(was.length||mine.length)back++;
+ }
+ if(!back)return lost?{lost}:null;
+ dropUnused(d);const u=await d.save();
+ return {anns:out,lost,old,buf:u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)};
 }
 
 /* sticky note -> real PDF comment (Text annotation) with its own icon appearance, so every viewer shows and prints the same icon */
@@ -1771,11 +2032,14 @@ function imgCanvas(img){
 /* ---------- runners ---------- */
 const RUN={
  async edit(){
-  if(!E.anns.length)throw Error('ยังไม่มีการแก้ไข');
-  const d=await src(),ps=d.getPages(),pj=await pdfjsDoc(),VP={};
-  for(const i of new Set(E.anns.map(a=>a.pg)))flattenAnnots(d,ps[i]);
-  for(const a of E.anns){
-   const p=ps[a.pg],vp=VP[a.pg]||(VP[a.pg]=(await pj.getPage(a.pg+1)).getViewport({scale:1}));
+  if(!E.anns.length&&!E.had&&!turned())throw Error('ยังไม่มีการแก้ไข');
+  const d=await src(),ps=d.getPages(),pj=await pdfjsDoc(),keep=$('#ekeep').checked,imgs=new Map(),emb=new Map();
+  for(const [i,v] of Object.entries(E.rot))if(v)ps[i].setRotation(degrees(((await pj.getPage(+i+1)).rotate+v)%360));
+  if(!keep){ps.forEach(dropPiece);new Set(E.anns.map(a=>a.pg)).forEach(i=>markFlat(d,ps[i]))}
+  for(const pg of [...new Set(E.anns.map(a=>a.pg))].sort((a,b)=>a-b)){
+  const p=ps[pg],vp=turnedView(await pj.getPage(pg+1),pg,1),list=E.anns.filter(a=>a.pg===pg),was=resKeys(p),gone=[];
+  flattenAnnots(d,p,gone);was.annots=annRefs(p);
+  for(const a of list){
    const U=(x,y)=>vp.convertToPdfPoint(x,y);
    // place a w×h box drawn on screen at (a.x,a.y), turned a.r° clockwise, into PDF space (handles /Rotate and box offsets)
    const at=(w,h)=>{const r=(a.r||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),cx=a.x+w/2,cy=a.y+h/2;
@@ -1795,13 +2059,15 @@ const RUN={
    }
    else if(a.t==='note'){if((a.txt||'').trim())addNote(d,p,a,U)}
    else if(a.t==='draw')p.drawSvgPath(pathD(a.pts.map(([x,y])=>{const[u,v]=U(x,y);return[u,-v]})),{x:0,y:0,borderColor:rgbOf(a.c),borderWidth:a.s,borderLineCap:PDFLib.LineCapStyle.Round});
-   else if(a.t==='img')p.drawImage(await d.embedPng(a.url),at(a.w,a.h));
+   else if(a.t==='img'){if(!emb.has(a.url))emb.set(a.url,await d.embedPng(a.url));p.drawImage(emb.get(a.url),at(a.w,a.h))}
    else if(a.t==='text'){const im=await textPng(a);p.drawImage(await d.embedPng(im.bytes),at(im.w,im.h))}
   }
-  return [{name:base()+(tool.id==='sign'?'_signed':'_edited')+'.pdf',data:await d.save()}];
+  if(keep)keepEdits(d,p,list,was,gone,imgs);
+  }
+  return [{name:(E.had?base().replace(/(_edited|_signed)( \(\d+\))?$/,''):base())+(tool.id==='sign'?'_signed':'_edited')+'.pdf',data:await d.save()}];
  },
- sign(){if(!E.anns.length)throw Error('ยังไม่มีลายเซ็น กด "ลายเซ็น" เพื่อสร้าง');return RUN.edit()},
- edittext(){if(!E.anns.length)throw Error('ยังไม่ได้แก้ข้อความ คลิกบรรทัดที่มีกรอบเหลืองก่อน');return RUN.edit()},
+ sign(){if(!E.anns.length&&!E.had&&!turned())throw Error('ยังไม่มีลายเซ็น กด "ลายเซ็น" เพื่อสร้าง');return RUN.edit()},
+ edittext(){if(!E.anns.length&&!E.had&&!turned())throw Error('ยังไม่ได้แก้ข้อความ คลิกบรรทัดที่มีกรอบเหลืองก่อน');return RUN.edit()},
  async fillform(){
   const names=Object.keys(FF.vals);if(!names.length)throw Error('ไฟล์นี้ไม่มีช่องฟอร์มให้กรอก');
   const L=PDFLib,d=await src(),form=d.getForm(),latin=s=>/^[\x00-\x7e\u00a0-\u00ff]*$/.test(s);let custom=0,skipped=0;
@@ -2118,7 +2384,7 @@ $('#eprint').onclick=async()=>{
  const b=$('#eprint');if(b.disabled)return;b.disabled=true;
  try{
   let o;
-  if(E.anns.length){msg('กำลังเตรียมเอกสาร…');const r=await RUN[tool.id]();o=(Array.isArray(r)?r:r.files)[0]}
+  if(E.anns.length||E.had||turned()){msg('กำลังเตรียมเอกสาร…');const r=await RUN[tool.id]();o=(Array.isArray(r)?r:r.files)[0]}
   else o={name:files[0].name,data:await files[0].arrayBuffer()};
   await printDoc(o.name.replace(/\.[^.]+$/,'')+'.pdf',o.data);
  }catch(e){msg('สั่งพิมพ์ไม่สำเร็จ: '+(e.message||e))}
